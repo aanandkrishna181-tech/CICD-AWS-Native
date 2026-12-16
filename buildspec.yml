@@ -1,0 +1,34 @@
+
+version: 0.2
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.11
+    commands:
+      - echo "Installing application dependencies..."
+      - pip install -r app/requirements.txt
+
+  pre_build:
+    commands:
+      - echo "Running Python syntax validation..."
+      - python -m py_compile app/app.py
+      - echo "Running application health tests..."
+
+  build:
+    commands:
+      - echo "Building deployment package..."
+      - python -c "from app.app import app; client = app.test_client(); response = client.get('/health'); assert response.status_code == 200; assert response.json['status'] == 'healthy'; print('Health test passed')"
+
+  post_build:
+    commands:
+      - echo "Build completed successfully."
+
+artifacts:
+  files:
+    - '**/*'
+  discard-paths: no
+  exclude-paths:
+    - venv/**/*
+    - '**/__pycache__/**/*'
+    - '**/*.pyc'

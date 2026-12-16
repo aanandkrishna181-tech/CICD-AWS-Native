@@ -1,0 +1,30 @@
+
+version: 0.0
+os: linux
+
+files:
+  - source: /
+    destination: /var/www/cicd-aws-native
+
+permissions:
+  - object: /var/www/cicd-aws-native
+    pattern: "**"
+    owner: root
+    group: root
+    mode: 755
+
+hooks:
+  ApplicationStop:
+    - location: scripts/stop.sh
+      timeout: 30
+      runas: root
+
+  BeforeInstall:
+    - location: scripts/install.sh
+      timeout: 300
+      runas: root
+
+  ApplicationStart:
+    - location: scripts/start.sh
+      timeout: 300
+      runas: root
