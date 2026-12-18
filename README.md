@@ -128,3 +128,13 @@ The complete pipeline was successfully executed:
 **Project Type:** TCS iON Applied Industry Project
 
 **Domain:** Cloud Computing and DevOps
+## Project Screenshots
+
+### CI/CD Pipeline – Successful Execution
+![AWS CodePipeline successful execution](screenshots/pipeline-success.png)
+
+### Application Home Page
+![Flask application running on EC2](screenshots/application-home.png)
+
+### Application Health Check
+![Application health check](screenshots/health-check.png)
